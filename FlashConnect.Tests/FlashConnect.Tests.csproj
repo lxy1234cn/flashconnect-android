@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\FlashConnect\Services\Version\SemanticVersion.cs" Link="Linked\SemanticVersion.cs" />
+    <Compile Include="..\FlashConnect\Services\Version\IVersionService.cs" Link="Linked\IVersionService.cs" />
+    <Compile Include="..\FlashConnect\Services\Version\VersionCheckResult.cs" Link="Linked\VersionCheckResult.cs" />
+    <Compile Include="..\FlashConnect\Services\Version\VersionCheckEvaluator.cs" Link="Linked\VersionCheckEvaluator.cs" />
+    <Compile Include="..\FlashConnect\Services\Version\UpdatePagePolicy.cs" Link="Linked\UpdatePagePolicy.cs" />
+    <Compile Include="..\FlashConnect\Services\Version\VersionService.cs" Link="Linked\VersionService.cs" />
+    <Compile Include="..\FlashConnect\Services\Auth\IJwtTokenParser.cs" Link="Linked\IJwtTokenParser.cs" />
+    <Compile Include="..\FlashConnect\Services\Auth\JwtTokenParser.cs" Link="Linked\JwtTokenParser.cs" />
+    <Compile Include="..\FlashConnect\Services\Auth\AuthStatus.cs" Link="Linked\AuthStatus.cs" />
+    <Compile Include="..\FlashConnect\Services\Auth\AuthSnapshot.cs" Link="Linked\AuthSnapshot.cs" />
+    <Compile Include="..\FlashConnect\Services\Auth\AuthInvalidationResult.cs" Link="Linked\AuthInvalidationResult.cs" />
+    <Compile Include="..\FlashConnect\Services\Auth\ITokenStore.cs" Link="Linked\ITokenStore.cs" />
+    <Compile Include="..\FlashConnect\Services\Auth\IAuthStateService.cs" Link="Linked\IAuthStateService.cs" />
+    <Compile Include="..\FlashConnect\Services\Auth\AuthStateService.cs" Link="Linked\AuthStateService.cs" />
+    <Compile Include="..\FlashConnect\Services\Subscription\SubscriptionDaysCalculator.cs" Link="Linked\SubscriptionDaysCalculator.cs" />
+    <Compile Include="..\FlashConnect\Services\Navigation\LoginFlowResult.cs" Link="Linked\LoginFlowResult.cs" />
+    <Compile Include="..\FlashConnect\Services\Navigation\IAppNavigationCoordinator.cs" Link="Linked\IAppNavigationCoordinator.cs" />
+    <Compile Include="..\FlashConnect\Services\Navigation\LoginSubmissionGate.cs" Link="Linked\LoginSubmissionGate.cs" />
+    <Compile Include="..\FlashConnect\Services\Version\IUpdatePagePresenter.cs" Link="Linked\IUpdatePagePresenter.cs" />
+    <Compile Include="..\FlashConnect\Services\Startup\IStartupHost.cs" Link="Linked\IStartupHost.cs" />
+    <Compile Include="..\FlashConnect\Services\Startup\IStartupCoordinator.cs" Link="Linked\IStartupCoordinator.cs" />
+    <Compile Include="..\FlashConnect\Services\Startup\StartupCoordinator.cs" Link="Linked\StartupCoordinator.cs" />
+    <Compile Include="..\FlashConnect\Services\ApiClient.cs" Link="Linked\ApiClient.cs" />
+    <Compile Include="..\FlashConnect\Models\ApiModels.cs" Link="Linked\ApiModels.cs" />
+    <Compile Include="..\FlashConnect\Models\WireGuardConfig.cs" Link="Linked\WireGuardConfig.cs" />
+  </ItemGroup>
+
+</Project>

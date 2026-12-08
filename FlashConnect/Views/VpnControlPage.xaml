@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:FlashConnect.Converters"
+             x:Class="FlashConnect.Views.VpnControlPage"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White">
+
+    <ContentPage.Resources>
+        <conv:InvertBoolConverter x:Key="InvertBool" />
+    </ContentPage.Resources>
+
+    <Grid>
+        <!-- ======== 第 1 层：首页内容 ======== -->
+        <Grid RowDefinitions="Auto, *, Auto" Padding="0,0,0,24">
+
+            <!-- 顶部导航栏（红蓝渐变窄条，延伸到状态栏） -->
+            <Grid Grid.Row="0" Padding="16,44,16,8">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#FF5252" Offset="0.0" />
+                        <GradientStop Color="#1E88E5" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Grid.Background>
+
+                <Grid RowDefinitions="Auto, Auto" RowSpacing="0">
+                    <HorizontalStackLayout Grid.Row="0" Spacing="10" VerticalOptions="End">
+                        <Label x:Name="MenuBtn" Text="☰" FontSize="22" TextColor="White"
+                               VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnMenuClicked" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label Text="FlashConnect" FontSize="18" FontAttributes="Bold"
+                               TextColor="White" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Label Grid.Row="1" Text="{Binding NetworkText}" FontSize="12"
+                           TextColor="#E0E0E0" Margin="32,0,0,0" />
+                </Grid>
+            </Grid>
+
+            <!-- 中间：按钮区 -->
+            <VerticalStackLayout Grid.Row="1" VerticalOptions="Center"
+                                 HorizontalOptions="Center" Spacing="16">
+
+                <!-- 按钮容器（影子圆 + 主按钮） -->
+                <Grid WidthRequest="260" HeightRequest="260"
+                      HorizontalOptions="Center" VerticalOptions="Center">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnConnectClicked" />
+                    </Grid.GestureRecognizers>
+
+                    <!-- 3 个旋转影子圆 -->
+                    <Grid x:Name="ShadowContainer" WidthRequest="260" HeightRequest="260"
+                          HorizontalOptions="Center" VerticalOptions="Center">
+                        <Ellipse WidthRequest="180" HeightRequest="180"
+                                 Fill="#F5B7B1" Opacity="0.5"
+                                 HorizontalOptions="Center" VerticalOptions="Center"
+                                 TranslationX="18" />
+                        <Ellipse WidthRequest="180" HeightRequest="180"
+                                 Fill="#F5B7B1" Opacity="0.5"
+                                 HorizontalOptions="Center" VerticalOptions="Center"
+                                 TranslationX="-9" TranslationY="16" />
+                        <Ellipse WidthRequest="180" HeightRequest="180"
+                                 Fill="#F5B7B1" Opacity="0.5"
+                                 HorizontalOptions="Center" VerticalOptions="Center"
+                                 TranslationX="-9" TranslationY="-16" />
+                    </Grid>
+
+                    <!-- 主按钮 -->
+                    <Ellipse x:Name="MainButton"
+                             WidthRequest="180" HeightRequest="180"
+                             Fill="#FF6B7B"
+                             HorizontalOptions="Center" VerticalOptions="Center" />
+
+                    <!-- 按钮文字 / 倒计时 / 盾牌图标 -->
+                    <Grid HorizontalOptions="Center" VerticalOptions="Center">
+                        <!-- 空闲/连接失败时显示 -->
+                        <Label x:Name="BtnLabel" Text="开启&#x0a;连接"
+                               FontSize="22" FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalTextAlignment="Center"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               LineBreakMode="WordWrap" />
+
+                        <!-- 倒计时数字 -->
+                        <Label x:Name="CountdownLabel" Text=""
+                               FontSize="56" FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               IsVisible="False" />
+
+                        <!-- 盾牌图标（连接成功时显示 ✓） -->
+                        <Label x:Name="ShieldIcon" Text="✓" FontSize="48"
+                               FontAttributes="Bold" TextColor="White"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               IsVisible="False" />
+                    </Grid>
+                </Grid>
+
+                <!-- 状态文字 -->
+                <Label x:Name="StatusLabel" Text="轻触连接" FontSize="14"
+                       TextColor="#999" HorizontalOptions="Center" />
+
+                <!-- 错误提示 -->
+                <Label x:Name="ErrorLabel" Text="网络有点小问题，请重试"
+                       FontSize="14" FontAttributes="Bold"
+                       TextColor="#E53935" HorizontalOptions="Center"
+                       IsVisible="False" />
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   Color="#FF8A80" HeightRequest="24" />
+            </VerticalStackLayout>
+
+            <!-- 底部续费栏 -->
+            <Grid Grid.Row="2" HeightRequest="52">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBottomBarClicked" />
+                </Grid.GestureRecognizers>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="2*" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0" BackgroundColor="White">
+                    <Grid.Shadow>
+                        <Shadow Brush="#20000000" Offset="0,-2" Radius="4" />
+                    </Grid.Shadow>
+                    <Label Text="{Binding BottomLeftText}" FontSize="15"
+                           FontAttributes="Bold" TextColor="#555"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Grid>
+
+                <Grid Grid.Column="1" BackgroundColor="#1E88E5">
+                    <Label Text="续费" FontSize="16" FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- ======== 第 2 层：侧边菜单 ======== -->
+        <Grid x:Name="MenuOverlay" IsVisible="False">
+            <Grid BackgroundColor="#80000000">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOverlayClicked" />
+                </Grid.GestureRecognizers>
+            </Grid>
+
+            <HorizontalStackLayout HorizontalOptions="Start" VerticalOptions="Fill">
+                <Grid x:Name="MenuDrawer" WidthRequest="280"
+                      BackgroundColor="White" VerticalOptions="Fill"
+                      TranslationX="-280">
+                    <Grid RowDefinitions="Auto, *, Auto" Padding="0">
+                        <!-- 菜单头部 -->
+                        <Grid Grid.Row="0" Padding="20,56,20,20">
+                            <Grid.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#FF5252" Offset="0.0" />
+                                    <GradientStop Color="#1E88E5" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Grid.Background>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Ellipse Grid.Row="0" WidthRequest="48" HeightRequest="48"
+                                     Fill="#40FFFFFF" HorizontalOptions="Start" />
+                            <Label Grid.Row="0" Text="{Binding AccountName}"
+                                   FontSize="18" FontAttributes="Bold" TextColor="White"
+                                   Margin="0,2,0,0" HorizontalOptions="Start"
+                                   VerticalOptions="Center" Padding="56,0,0,0">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnProfileClicked" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label Grid.Row="1" Text="{Binding AccountDetail}"
+                                   FontSize="12" TextColor="#E0E0E0" Margin="0,6,0,0" />
+                        </Grid>
+
+                        <!-- 菜单项 -->
+                        <VerticalStackLayout Grid.Row="1" Spacing="0" Padding="0,8,0,0">
+                            <Grid Padding="20,14" BackgroundColor="White">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnSwitchNodeClicked" />
+                                </Grid.GestureRecognizers>
+                                <HorizontalStackLayout Spacing="14">
+                                    <Label Text="🌍" FontSize="18" VerticalOptions="Center" />
+                                    <Label Text="变更国家和地区" FontSize="15"
+                                           TextColor="#444" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                            <BoxView HeightRequest="0.5" Color="#F0F0F0" Margin="20,0" />
+                            <Grid Padding="20,14" BackgroundColor="White">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnComingSoonClicked" />
+                                </Grid.GestureRecognizers>
+                                <HorizontalStackLayout Spacing="14">
+                                    <Label Text="🎁" FontSize="18" VerticalOptions="Center" />
+                                    <Label Text="推荐有奖" FontSize="15" TextColor="#444" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                            <BoxView HeightRequest="0.5" Color="#F0F0F0" Margin="20,0" />
+                            <Grid Padding="20,14" BackgroundColor="White">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnComingSoonClicked" />
+                                </Grid.GestureRecognizers>
+                                <HorizontalStackLayout Spacing="14">
+                                    <Label Text="🆓" FontSize="18" VerticalOptions="Center" />
+                                    <Label Text="免费领会员" FontSize="15" TextColor="#444" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                            <BoxView HeightRequest="0.5" Color="#F0F0F0" Margin="20,0" />
+                            <Grid Padding="20,14" BackgroundColor="White">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnComingSoonClicked" />
+                                </Grid.GestureRecognizers>
+                                <HorizontalStackLayout Spacing="14">
+                                    <Label Text="🎮" FontSize="18" VerticalOptions="Center" />
+                                    <Label Text="大家都在玩" FontSize="15" TextColor="#444" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                            <BoxView HeightRequest="0.5" Color="#F0F0F0" Margin="20,0" />
+                            <Grid Padding="20,14" BackgroundColor="White">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnComingSoonClicked" />
+                                </Grid.GestureRecognizers>
+                                <HorizontalStackLayout Spacing="14">
+                                    <Label Text="✉️" FontSize="18" VerticalOptions="Center" />
+                                    <Label Text="消息中心" FontSize="15" TextColor="#444" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                            <BoxView HeightRequest="0.5" Color="#F0F0F0" Margin="20,0" />
+                            <Grid Padding="20,14" BackgroundColor="White">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnComingSoonClicked" />
+                                </Grid.GestureRecognizers>
+                                <HorizontalStackLayout Spacing="14">
+                                    <Label Text="💬" FontSize="18" VerticalOptions="Center" />
+                                    <Label Text="在线客服" FontSize="15" TextColor="#444" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="2" Padding="20,16,20,32" Spacing="10">
+                            <Button Text="续费会员" BackgroundColor="#1E88E5"
+                                    TextColor="White" FontSize="16" FontAttributes="Bold"
+                                    CornerRadius="8" HeightRequest="44"
+                                    Clicked="OnRenewClicked" />
+                            <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                                <Label Text="退出登录" FontSize="13" TextColor="#999" VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnLogoutClicked" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding CurrentVersion, StringFormat='版本 {0}'}"
+                                   FontSize="11" TextColor="#ccc" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Grid>
+            </HorizontalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

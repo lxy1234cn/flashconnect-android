@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FlashConnect.ViewModels"
+             x:Class="FlashConnect.Views.SettingsPage"
+             Title="设置"
+             x:DataType="vm:SettingsViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- DNS 设置 -->
+            <Frame Padding="12" BorderColor="{AppThemeBinding Light=LightGray, Dark=Gray}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="DNS 设置" FontAttributes="Bold" />
+                    <Label Text="直连 DNS（用于解析 VPN 服务器域名）" FontSize="Small" TextColor="Gray" />
+                    <Entry Placeholder="https://223.5.5.5/dns-query" Text="{Binding DirectDns}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 保存按钮 -->
+            <Button Text="保存设置" Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White"
+                    CornerRadius="8" HeightRequest="48" FontAttributes="Bold" />
+
+            <!-- 状态消息 -->
+            <Label Text="{Binding StatusMessage}" HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource Primary}" FontAttributes="Bold">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding StatusMessage}" Value="">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

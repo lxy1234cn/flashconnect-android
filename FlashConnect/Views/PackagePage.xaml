@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlashConnect.Views.PackagePage"
+             Title="购买套餐"
+             BackgroundColor="#f5f5f5">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="12" Padding="16">
+
+            <Label Text="选择套餐" FontSize="22" FontAttributes="Bold"
+                   Margin="0,8,0,4" />
+
+            <Label Text="购买后即可使用 VPN 服务" FontSize="13" TextColor="#888"
+                   Margin="0,0,0,8" />
+
+            <ActivityIndicator x:Name="LoadingIndicator" IsRunning="True" IsVisible="True"
+                               Color="#4361ee" HeightRequest="30" />
+
+            <Label x:Name="EmptyLabel" Text="暂无可用套餐" IsVisible="False"
+                   HorizontalOptions="Center" TextColor="#888" FontSize="14" />
+
+            <VerticalStackLayout x:Name="PackageList" Spacing="12" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

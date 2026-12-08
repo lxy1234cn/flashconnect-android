@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FlashConnect.ViewModels"
+             x:Class="FlashConnect.Views.WireGuardConfigEditPage"
+             Title="编辑配置"
+             x:DataType="vm:WireGuardConfigEditViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Label Text="配置名称" FontSize="14" FontAttributes="Bold" />
+            <Entry Placeholder="例如: 我的服务器" Text="{Binding Name}" />
+
+            <Label Text="私钥 (PrivateKey)" FontSize="14" FontAttributes="Bold" />
+            <Entry Placeholder="gJ1f2k..." Text="{Binding PrivateKey}" />
+
+            <Label Text="服务端公钥 (PublicKey)" FontSize="14" FontAttributes="Bold" />
+            <Entry Placeholder="uyVLUEqJiSqG7Di9..." Text="{Binding PublicKey}" />
+
+            <Label Text="端点地址 (Endpoint)" FontSize="14" FontAttributes="Bold" />
+            <Entry Placeholder="192.168.1.1 或 example.com" Text="{Binding Endpoint}" />
+
+            <Label Text="端口" FontSize="14" FontAttributes="Bold" />
+            <Entry Placeholder="51820" Text="{Binding EndpointPort}" Keyboard="Numeric" />
+
+            <Label Text="本地地址 (Address)" FontSize="14" FontAttributes="Bold" />
+            <Entry Placeholder="10.0.0.2/24" Text="{Binding Address}" />
+
+            <Label Text="DNS" FontSize="14" FontAttributes="Bold" />
+            <Entry Placeholder="8.8.8.8" Text="{Binding Dns}" />
+
+            <Label Text="允许的 IP (AllowedIPs)" FontSize="14" FontAttributes="Bold" />
+            <Entry Placeholder="0.0.0.0/0" Text="{Binding AllowedIPs}" />
+
+            <Button Text="保存" Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White"
+                    CornerRadius="8" HeightRequest="48" FontAttributes="Bold"
+                    Margin="0,12,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

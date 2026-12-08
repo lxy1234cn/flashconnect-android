@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FlashConnect.ViewModels"
+             xmlns:models="clr-namespace:FlashConnect.Models"
+             x:Class="FlashConnect.Views.WireGuardConfigsPage"
+             Title="VPN 配置"
+             x:DataType="vm:WireGuardConfigsViewModel">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+
+        <Button Grid.Row="0" Text="添加配置"
+                Command="{Binding AddConfigCommand}"
+                BackgroundColor="{StaticResource Primary}" TextColor="White"
+                CornerRadius="8" HeightRequest="44" FontAttributes="Bold" />
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Configs}">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
+                    <Label Text="暂无 VPN 配置" FontSize="18" TextColor="Gray" HorizontalOptions="Center" />
+                    <Label Text="点击上方按钮添加 WireGuard 配置" FontSize="14" TextColor="LightGray" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:WireGuardConfig">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="编辑" BackgroundColor="#2196F3"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:WireGuardConfigsViewModel}}, Path=EditConfigCommand}"
+                                           CommandParameter="{Binding}" />
+                                <SwipeItem Text="删除" BackgroundColor="#F44336"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:WireGuardConfigsViewModel}}, Path=DeleteConfigCommand}"
+                                           CommandParameter="{Binding}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Frame Padding="14" Margin="0,4" CornerRadius="10"
+                               BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444}" HasShadow="False">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="4">
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Name}" FontSize="16" FontAttributes="Bold" />
+                                <Label Grid.Row="1" Grid.Column="0"
+                                       Text="{Binding Endpoint, StringFormat='{0}'}"
+                                       FontSize="13" TextColor="Gray" />
+                                <Label Grid.Row="1" Grid.Column="1"
+                                       Text="{Binding EndpointPort, StringFormat=':{0}'}"
+                                       FontSize="13" TextColor="Gray" />
+                                <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                       Text="{Binding Address, StringFormat='地址: {0}'}"
+                                       FontSize="12" TextColor="DarkGray" />
+                            </Grid>
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlashConnect.Views.UpdatePage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="28,36,28,24">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label x:Name="TitleLabel" Text="发现新版本"
+                   FontSize="28" FontAttributes="Bold"
+                   TextColor="#1A1A1A" />
+            <Label x:Name="CurrentLabel" FontSize="14" TextColor="#777" />
+            <Label x:Name="LatestLabel" FontSize="16" FontAttributes="Bold"
+                   TextColor="#FF5252" />
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1" Margin="0,24,0,16">
+            <VerticalStackLayout Spacing="14">
+                <Label Text="更新说明" FontSize="14" FontAttributes="Bold"
+                       TextColor="#555" />
+                <Label x:Name="NotesLabel" FontSize="14" TextColor="#555"
+                       LineBreakMode="WordWrap" />
+                <Label x:Name="InfoLabel" FontSize="13" IsVisible="False"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="12">
+            <Button x:Name="UpdateBtn" Text="立即更新"
+                    Clicked="OnUpdateClicked"
+                    BackgroundColor="#42A5F5" TextColor="White"
+                    HeightRequest="50" CornerRadius="25"
+                    FontSize="16" FontAttributes="Bold" />
+            <Button x:Name="SkipBtn" Text="暂不更新"
+                    Clicked="OnSkipClicked"
+                    BackgroundColor="Transparent" TextColor="#888"
+                    BorderColor="#DDD" BorderWidth="1"
+                    HeightRequest="46" CornerRadius="23"
+                    FontSize="14"
+                    IsVisible="False" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

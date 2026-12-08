@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net8.0-android</TargetFramework>
+        <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <IsTrimmable>true</IsTrimmable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <AndroidJavaLibrary Include="Jars\tunnel.aar" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <TransformFile Include="Transforms\Metadata.xml" />
+    </ItemGroup>
+</Project>

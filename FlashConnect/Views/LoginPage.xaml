@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlashConnect.Views.LoginPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <!-- 顶部渐变细条 + 状态栏占位 -->
+        <Grid Grid.Row="0" HeightRequest="80" Padding="0">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#FF5252" Offset="0.0" />
+                    <GradientStop Color="#1E88E5" Offset="1.0" />
+                </LinearGradientBrush>
+            </Grid.Background>
+        </Grid>
+
+        <!-- 中间内容 -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="32,0,32,0" Spacing="0"
+                                 VerticalOptions="Center"
+                                 MaximumWidthRequest="400">
+
+                <!-- Logo / 标题区 -->
+                <VerticalStackLayout Spacing="6" Margin="0,24,0,32">
+                    <Label Text="FlashConnect" FontSize="34" FontAttributes="Bold"
+                           TextColor="#FF5252" />
+                    <Label x:Name="SubtitleLabel" Text="欢迎回来"
+                           FontSize="15" TextColor="#999" />
+                </VerticalStackLayout>
+
+                <!-- 表单卡片 -->
+                <Border StrokeShape="RoundRectangle 16"
+                        BackgroundColor="White"
+                        Stroke="#F0F0F0" StrokeThickness="1"
+                        Padding="20,24,20,20">
+                    <Border.Shadow>
+                        <Shadow Brush="#15000000" Offset="0,2" Radius="12" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="16">
+
+                        <!-- 用户名 -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="用户名" FontSize="13" FontAttributes="Bold"
+                                   TextColor="#555" />
+                            <Border StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="#F8F8F8"
+                                    Padding="14,0" Stroke="Transparent"
+                                    HeightRequest="48">
+                                <Entry x:Name="UsernameEntry" Placeholder="输入用户名"
+                                       PlaceholderColor="#bbb" TextColor="#333"
+                                       BackgroundColor="Transparent"
+                                       FontSize="15" Keyboard="Default" ReturnType="Next" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- 密码 -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="密码" FontSize="13" FontAttributes="Bold"
+                                   TextColor="#555" />
+                            <Border StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="#F8F8F8"
+                                    Padding="14,0" Stroke="Transparent"
+                                    HeightRequest="48">
+                                <Entry x:Name="PasswordEntry" Placeholder="输入密码"
+                                       PlaceholderColor="#bbb" TextColor="#333"
+                                       BackgroundColor="Transparent"
+                                       FontSize="15" IsPassword="True" ReturnType="Done" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- 找回密码模式字段 -->
+                        <VerticalStackLayout x:Name="ForgotFields" Spacing="16"
+                                             IsVisible="False">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="邮箱" FontSize="13" FontAttributes="Bold"
+                                       TextColor="#555" />
+                                <Border StrokeShape="RoundRectangle 10"
+                                        BackgroundColor="#F8F8F8"
+                                        Padding="14,0" Stroke="Transparent"
+                                        HeightRequest="48">
+                                    <Entry x:Name="EmailEntry" Placeholder="输入邮箱"
+                                           PlaceholderColor="#bbb" TextColor="#333"
+                                           BackgroundColor="Transparent"
+                                           FontSize="15" Keyboard="Email" ReturnType="Next" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="验证码" FontSize="13" FontAttributes="Bold"
+                                       TextColor="#555" />
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Border StrokeShape="RoundRectangle 10"
+                                            BackgroundColor="#F8F8F8"
+                                            Padding="14,0" Stroke="Transparent"
+                                            HeightRequest="48">
+                                        <Entry x:Name="CodeEntry" Placeholder="输入验证码"
+                                               PlaceholderColor="#bbb" TextColor="#333"
+                                               BackgroundColor="Transparent"
+                                               FontSize="15" Keyboard="Numeric" />
+                                    </Border>
+                                    <Button Grid.Column="1" x:Name="SendCodeBtn"
+                                            Text="发送" BackgroundColor="#1E88E5"
+                                            TextColor="White" FontSize="13"
+                                            CornerRadius="10" HeightRequest="40"
+                                            WidthRequest="70" Margin="8,0,0,0"
+                                            Clicked="OnSendCodeClicked" />
+                                </Grid>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="新密码" FontSize="13" FontAttributes="Bold"
+                                       TextColor="#555" />
+                                <Border StrokeShape="RoundRectangle 10"
+                                        BackgroundColor="#F8F8F8"
+                                        Padding="14,0" Stroke="Transparent"
+                                        HeightRequest="48">
+                                    <Entry x:Name="NewPassEntry" Placeholder="输入新密码"
+                                           PlaceholderColor="#bbb" TextColor="#333"
+                                           BackgroundColor="Transparent"
+                                           FontSize="15" IsPassword="True" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+
+                        <!-- 提示信息 -->
+                        <Label x:Name="InfoLabel" FontSize="13" IsVisible="False"
+                               HorizontalOptions="Center" />
+
+                        <!-- 登录按钮 -->
+                        <Button x:Name="LoginBtn" Text="登录"
+                                Clicked="OnLoginClicked"
+                                BackgroundColor="#42A5F5" TextColor="White"
+                                HeightRequest="50" CornerRadius="25" FontSize="16"
+                                FontAttributes="Bold" Margin="0,4,0,0" />
+
+                        <!-- 或者分隔线 -->
+                        <Grid ColumnDefinitions="*, Auto, *" Margin="0,4"
+                              IsVisible="True">
+                            <BoxView Grid.Column="0" HeightRequest="1" Color="#eee"
+                                     VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="或者" FontSize="12"
+                                   TextColor="#ccc" Margin="12,0" VerticalOptions="Center" />
+                            <BoxView Grid.Column="2" HeightRequest="1" Color="#eee"
+                                     VerticalOptions="Center" />
+                        </Grid>
+
+                        <!-- 注册按钮 -->
+                        <Button x:Name="RegisterBtn" Text="注册"
+                                Clicked="OnRegisterClicked"
+                                BackgroundColor="#E3F2FD" TextColor="#1565C0"
+                                BorderColor="#BBDEFB" BorderWidth="1.5"
+                                HeightRequest="50" CornerRadius="25" FontSize="16"
+                                FontAttributes="Bold" />
+
+                        <!-- 重置密码按钮 -->
+                        <Button x:Name="ResetBtn" Text="重置密码"
+                                Clicked="OnResetClicked"
+                                BackgroundColor="#1E88E5" TextColor="White"
+                                HeightRequest="50" CornerRadius="25" FontSize="16"
+                                FontAttributes="Bold" IsVisible="False" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 底部链接 -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="20"
+                                       Margin="0,20,0,0">
+                    <Label x:Name="ForgotPassLabel" Text="忘记密码？" TextColor="#999"
+                           FontSize="13">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnForgotPassTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                    <Label x:Name="BackToLoginLabel" Text="返回登录" TextColor="#42A5F5"
+                           FontSize="13" IsVisible="False">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBackToLoginTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                    <Label x:Name="CancelLabel" Text="取消" TextColor="#999"
+                           FontSize="13">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCancelTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 底部留白 -->
+        <BoxView Grid.Row="2" HeightRequest="20" Color="White" />
+    </Grid>
+</ContentPage>

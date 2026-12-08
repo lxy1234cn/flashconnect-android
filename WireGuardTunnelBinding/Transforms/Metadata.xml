@@ -1,0 +1,4 @@
+<metadata>
+  <!-- GoBackend$VpnService → GoBackend.VpnService -->
+  <attr path="/api/package[@name='com.wireguard.android.backend']/class[@name='GoBackend']/innerclass[@name='VpnService']" name="managedName">VpnService</attr>
+</metadata>
