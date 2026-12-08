@@ -60,3 +60,9 @@ THIRD-PARTY-NOTICES.md         第三方组件与许可证
 - 仓库中的 API 地址为占位符 `https://api.example.com`，部署时替换为自己的后端地址。
 - `WireGuardTunnelBinding/Jars/tunnel.aar` 为 WireGuard 官方 Android 隧道库（GPLv2），许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 - 项目用于展示客户端架构与工程实践；生产部署请自行准备域名、证书、后端、VPS 与签名密钥。
+
+## 声明
+
+本项目为个人技术作品，仅供学习与参考。如需实际部署，请自行评估所在国家/地区的法律与合规要求，并承担相应责任。
+
+`WireGuardTunnelBinding/Jars/tunnel.aar` 等第三方组件遵循其各自许可证，详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
